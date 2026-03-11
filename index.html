@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a" id="meta-theme-color">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>شبكتي برو - Shabakaty</title>
+    
+    <!-- الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- JW Player -->
+    <script src="https://ssl.p.jwpcdn.com/player/v/8.26.0/jwplayer.js"></script>
+    <script>jwplayer.key = "XSuP4qMl+9tK17QNb+4+th2Pm9AWgMO/cYH8CI0HGGr7bdjo";</script>
+    
+    <style>
+        /* --- متغيرات الألوان والتصميم --- */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #e50914; 
+            --primary-hover: #b8070f;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --max-width: 1400px;
+        }
+
+        body.light-theme {
+            --bg-main: #f0f4f8;
+            --bg-card: #ffffff;
+            --text-light: #0f172a;
+            --text-muted: #64748b;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --border-glass: rgba(0, 0, 0, 0.08);
+        }
+
+        /* --- إعدادات عامة --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-main);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+            padding-top: calc(60px + var(--safe-top)); 
+            padding-bottom: calc(80px + var(--safe-bottom)); 
+            font-size: 16px;
+        }
+
+        .app-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* --- الشريط العلوي --- */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            max-width: var(--max-width);
+            height: calc(60px + var(--safe-top));
+            padding-top: var(--safe-top);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        /* --- إدارة الصفحات مع أنيميشن محسن --- */
+        .view-section {
+            display: none;
+            animation-duration: 0.4s;
+            animation-timing-function: ease;
+            animation-fill-mode: forwards;
+            padding-top: 15px;
+        }
+        .view-section.active {
+            display: block;
+        }
+
+        html[dir="rtl"] .view-section.active {
+            animation-name: slideInRight;
+        }
+
+        html[dir="ltr"] .view-section.active {
+            animation-name: slideInLeft;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- البانر المميز (Hero) --- */
+        .hero-banner {
+            width: calc(100% - 40px);
+            margin: 0 auto 25px auto;
+            height: 350px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        @media (max-width: 768px) {
+            .hero-banner { height: 220px; }
+        }
+        .hero-banner:hover { transform: scale(1.01); }
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15,23,42,1) 0%, rgba(15,23,42,0.4) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+        .hero-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 6px;
+            width: fit-content;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-title {
+            color: white;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        @media (max-width: 768px) { .hero-title { font-size: 24px; } }
+        .hero-desc {
+            color: rgba(255,255,255,0.8);
+            font-size: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 15px;
+            max-width: 600px;
+        }
+        .hero-play-btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(229,9,20,0.4);
+        }
+        .hero-play-btn:hover { background: var(--primary-hover); transform: scale(1.05); }
+
+        /* --- العناوين --- */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            margin-bottom: 15px;
+            margin-top: 10px;
+        }
+        .section-title { 
+            font-size: 20px; 
+            font-weight: 900; 
+            border-inline-start: 4px solid var(--primary); 
+            padding-inline-start: 12px; 
+            line-height: 1; 
+        }
+        .see-all { 
+            color: var(--text-muted); 
+            font-size: 15px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .see-all:hover { color: var(--primary); }
+
+        /* --- القوائم الأفقية --- */
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 0 20px 20px 20px;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+
+        /* --- تصميم البطاقات (Cards) --- */
+        .card {
+            width: 240px; 
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+            position: relative;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            cursor: pointer;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-glass);
+            transition: box-shadow 0.3s ease;
+        }
+        @media (max-width: 768px) { .card { width: 180px; } }
+        
+        .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 70%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .card:hover img { transform: scale(1.1); }
+
+        .card-info {
+            position: absolute;
+            bottom: 12px;
+            right: 15px;
+            left: 15px;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .card-name {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px; 
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .card-badge {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card-badge.live-badge {
+            background: var(--primary);
+            border-color: var(--primary);
+            animation: pulseLive 1.5s infinite;
+        }
+
+        @keyframes pulseLive {
+            0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(229, 9, 20, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 16px;
+            z-index: 10;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        [dir="ltr"] .fav-btn { right: auto; left: 10px; }
+        .fav-btn:hover { background: rgba(0,0,0,0.9); transform: scale(1.1); }
+        .fav-btn.active { color: var(--primary); background: rgba(255,255,255,0.95); }
+
+        /* تحسين زر المفضلة على الهواتف */
+        @media (max-width: 768px) {
+            .fav-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+                background: rgba(0,0,0,0.5);
+                backdrop-filter: blur(2px);
+                top: 6px;
+                right: 6px;
+            }
+            [dir="ltr"] .fav-btn {
+                right: auto;
+                left: 6px;
+            }
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            width: 50px;
+            height: 50px;
+            background: rgba(229, 9, 20, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+            z-index: 5;
+            opacity: 0;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+            direction: ltr; 
+        }
+        .play-icon i { margin-left: 4px; }
+        .card:hover .play-icon { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+        /* --- شبكة عرض الكل والمفضلات (متصفح كبير = شبكة، هاتف = عمودي) --- */
+        .list-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 0 20px 20px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .list-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .list-layout .card {
+            width: 100%;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .empty-state i { font-size: 70px; opacity: 0.2; margin-bottom: 10px; }
+        .empty-state h3 { font-size: 22px; color: var(--text-light); }
+
+        /* --- النافذة المنبثقة للتفاصيل (Modal) --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        
+        .bottom-sheet {
+            width: 100%;
+            max-width: 600px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            z-index: 1001;
+            transform: translateY(50px) scale(0.9);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        @media (max-width: 768px) {
+            .modal-overlay { align-items: flex-end; }
+            .bottom-sheet { border-radius: 24px 24px 0 0; transform: translateY(100%); border-bottom: none; }
+            .modal-overlay.active .bottom-sheet { transform: translateY(0); }
+        }
+        .modal-overlay.active .bottom-sheet { transform: translateY(0) scale(1); }
+        
+        .sheet-close-top {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex; justify-content: center; align-items: center;
+        }
+        [dir="ltr"] .sheet-close-top { left: auto; right: 15px; }
+
+        .sheet-content { padding: 0 0 30px; overflow-y: auto; }
+        .sheet-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            box-shadow: inset 0 -30px 30px rgba(0,0,0,0.5);
+        }
+        .sheet-details { padding: 20px; }
+        .sheet-header-info { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+        .sheet-title { font-size: 26px; font-weight: 900; color: var(--text-light); margin-bottom: 8px;}
+        .sheet-meta { display: flex; gap: 10px; font-size: 13px; color: var(--text-muted); font-weight: 700;}
+        .sheet-meta span { background: var(--bg-main); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-glass);}
+        
+        .sheet-desc { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 25px; }
+        
+        .sheet-actions { display: flex; gap: 15px; }
+        .btn-play {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 900;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 15px rgba(229,9,20,0.3);
+        }
+        .btn-play:hover { transform: translateY(-2px); background: var(--primary-hover); }
+        .btn-fav-large {
+            width: 60px;
+            background: var(--bg-main);
+            color: var(--text-light);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-fav-large.active { color: var(--primary); border-color: var(--primary); }
+        .btn-fav-large:hover { background: var(--border-glass); }
+
+        /* --- واجهة مشغل الفيديو (JW Player) --- */
+        .video-player-wrapper {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 99999;
+            display: none;
+            flex-direction: column;
+            animation: fadeInPlayer 0.3s ease;
+        }
+        .video-player-wrapper.active { display: flex; }
+        @keyframes fadeInPlayer {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .player-top-controls {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 20px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            color: white;
+            transition: opacity 0.3s;
+        }
+        .player-top-controls h2 { font-size: 18px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .close-player-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+        .close-player-btn:hover { background: var(--primary); transform: rotate(90deg); }
+
+        .jwplayer-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            position: relative;
+        }
+        #jwplayerDiv {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* --- شريط التنقل السفلي (ثلاثة أيقونات) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            width: 100%;
+            height: calc(70px + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 70px;
+            height: 100%;
+        }
+        .nav-item i { font-size: 22px; transition: 0.3s; }
+        .nav-item:hover { color: var(--text-light); }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active i { transform: translateY(-5px) scale(1.1); }
+
+        /* --- صفحة الإعدادات --- */
+        .settings-list { padding: 0 20px; max-width: 800px; margin: 0 auto;}
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-glass);
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .setting-item:hover { border-color: rgba(255,255,255,0.2); }
+        .setting-item-left { display: flex; align-items: center; gap: 15px; font-size: 18px;}
+        .setting-item i.icon-main { width: 24px; text-align: center; font-size: 22px;}
+        
+        .switch { position: relative; display: inline-block; width: 54px; height: 30px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #475569; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(24px); }
+        [dir="ltr"] .slider:before { left: 4px; right: auto; }
+        [dir="ltr"] input:checked + .slider:before { transform: translateX(24px); }
+
+        .lang-toggle { display: flex; background: var(--bg-main); border-radius: 20px; padding: 5px; border: 1px solid var(--border-glass); direction: ltr; }
+        .lang-btn { background: transparent; color: var(--text-muted); border: none; padding: 8px 20px; border-radius: 16px; font-size: 15px; font-weight: 900; cursor: pointer; transition: all 0.3s; }
+        .lang-btn.active { background: var(--primary); color: white; box-shadow: 0 2px 10px rgba(229, 9, 20, 0.4); }
+
+        .back-btn { background: transparent; border: none; color: var(--text-light); font-size: 20px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s;}
+        .back-btn:hover { color: var(--primary); }
+
+        /* --- إشعارات Toast --- */
+        .toast-container {
+            position: fixed;
+            bottom: calc(90px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(229,9,20,0.4);
+            white-space: nowrap;
+        }
+        .toast-container.show { opacity: 1; transform: translateX(-50%) translateY(-20px); }
+
+        /* --- أنيميشن التحميل --- */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-main) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 16px;
+        }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .loading-view { display: none; padding: 20px; }
+        .loading-view.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <header class="top-bar" id="top-bar">
+        <div class="logo-container" onclick="document.querySelector('.nav-item[data-target=\'view-home\']').click()">
+            <i class="fas fa-play-circle"></i>
+            <span data-i18n="appTitle">شبكتي برو</span>
+        </div>
+    </header>
+
+    <!-- شاشة التحميل -->
+    <div id="loading-screen" class="loading-view active">
+        <div class="skeleton" style="height: 350px; width: 100%; margin-bottom: 30px;"></div>
+        <div class="skeleton" style="height: 25px; width: 30%; margin-bottom: 20px;"></div>
+        <div style="display: flex; gap: 20px; overflow: hidden; margin-bottom: 40px;">
+            <div class="skeleton" style="height: 140px; min-width: 240px;"></div>
+            <div class="skeleton" style="height: 140px; min-width: 240px;"></div>
+            <div class="skeleton" style="height: 140px; min-width: 240px;"></div>
+        </div>
+    </div>
+
+    <!-- الصفحات -->
+    <main id="view-home" class="view-section"></main>
+
+    <main id="view-favorites" class="view-section">
+        <div class="section-header">
+            <div class="section-title" data-i18n="favorites">قنواتي المفضلة</div>
+        </div>
+        <div class="list-layout" id="favorites-container"></div>
+    </main>
+
+    <main id="view-see-all" class="view-section">
+        <div class="section-header">
+            <button class="back-btn" id="btn-back">
+                <i class="fas fa-arrow-right" id="back-icon"></i>
+                <span class="section-title" id="see-all-title" style="border: none; padding: 0;">القسم</span>
+            </button>
+        </div>
+        <div class="list-layout" id="see-all-container"></div>
+    </main>
+
+    <main id="view-settings" class="view-section">
+        <div class="settings-list" style="padding-top: 20px;">
+            <div class="setting-item">
+                <div class="setting-item-left"><i class="fas fa-moon icon-main" style="color: var(--primary);"></i> <span data-i18n="lightMode">الوضع الفاتح</span></div>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-item">
+                <div class="setting-item-left"><i class="fas fa-language icon-main" style="color: #3b82f6;"></i> <span data-i18n="appLang">لغة التطبيق</span></div>
+                <div class="lang-toggle" id="lang-toggle-group">
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn active" data-lang="ar">ع</button>
+                </div>
+            </div>
+            <!-- بداية قسم الحقوق -->
+            <div class="setting-item" style="justify-content: center; flex-direction: column; gap: 10px; text-align: center;">
+                <div class="setting-item-left"><i class="fas fa-copyright icon-main" style="color: #94a3b8;"></i> <span>أي كيو</span></div>
+                <div style="font-size: 13px; color: var(--text-muted);">جميع الحقوق محفوظة © 2026</div>
+                <div style="font-size: 12px; color: var(--text-muted);">تصميم وتطوير: <span style="color: var(--primary);">IQ Team</span></div>
+            </div>
+            <!-- نهاية قسم الحقوق -->
+        </div>
+    </main>
+
+    <!-- النافذة المنبثقة للتفاصيل (Modal) -->
+    <div class="modal-overlay" id="item-modal">
+        <div class="bottom-sheet">
+            <button class="sheet-close-top" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="sheet-content">
+                <img src="" alt="" class="sheet-image" id="modal-img">
+                <div class="sheet-details">
+                    <div class="sheet-header-info">
+                        <div>
+                            <h2 class="sheet-title" id="modal-title">العنوان</h2>
+                            <div class="sheet-meta">
+                                <span id="modal-category">رياضة</span>
+                                <span id="modal-badge">LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="sheet-desc" id="modal-desc"></p>
+                    
+                    <div class="sheet-actions">
+                        <button class="btn-play" id="modal-play-btn" onclick="openPlayer()">
+                            <i class="fas fa-play"></i> <span data-i18n="playNow">شاهد الآن</span>
+                        </button>
+                        <button class="btn-fav-large" id="modal-fav-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي (ثلاثة أيقونات) -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" data-target="view-home">
+            <i class="fas fa-home"></i>
+            <span data-i18n="homeNav">الرئيسية</span>
+        </div>
+        <div class="nav-item" data-target="view-favorites">
+            <i class="fas fa-heart"></i>
+            <span data-i18n="favNav">المفضلة</span>
+        </div>
+        <div class="nav-item" data-target="view-settings">
+            <i class="fas fa-cog"></i>
+            <span data-i18n="setNav">الإعدادات</span>
+        </div>
+    </nav>
+
+</div> <!-- End app-container -->
+
+<!-- واجهة مشغل الفيديو (JW Player) -->
+<div class="video-player-wrapper" id="video-player-wrapper">
+    <div class="player-top-controls">
+        <button class="close-player-btn" onclick="closePlayer()"><i class="fas fa-times"></i></button>
+        <h2 id="playing-title">اسم القناة</h2>
+        <div style="width: 40px;"></div>
+    </div>
+    <div class="jwplayer-container" id="jwplayer-container">
+        <div id="jwplayerDiv"></div>
+    </div>
+</div>
+
+<!-- إشعار Toast -->
+<div class="toast-container" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-msg">تم التحديث</span>
+</div>
+
+<script>
+    // --- 1. القاموس للغات ---
+    const translations = {
+        ar: {
+            appTitle: "اي كيو",
+            saudiLeague: "رياضة",
+            englishLeague: "رياضة",
+            worldCup: "رياضة",
+            globalSports: "رياضة",
+            seeAll: "الكل",
+            favorites: "قنواتي المفضلة",
+            settings: "الإعدادات",
+            homeNav: "الرئيسية",
+            favNav: "المفضلة",
+            setNav: "الإعدادات",
+            noFavs: "لا توجد قنوات مفضلة",
+            addFavsText: "أضف قنواتك المفضلة للوصول السريع",
+            addedFav: "تمت الإضافة للمفضلة",
+            removedFav: "تمت الإزالة من المفضلة",
+            lightMode: "الوضع الفاتح",
+            appLang: "لغة التطبيق",
+            playNow: "شاهد الآن"
+        },
+        en: {
+            appTitle: "IQ ",
+            saudiLeague: "Sport",
+            englishLeague: "Sport",
+            worldCup: "Sport",
+            globalSports: "Sport",
+            seeAll: "See All",
+            favorites: "My Favorites",
+            settings: "Settings",
+            homeNav: "Home",
+            favNav: "Favorites",
+            setNav: "Settings",
+            noFavs: "No favorite channels",
+            addFavsText: "Add your favorite channels for quick access",
+            addedFav: "Added to favorites",
+            removedFav: "Removed from favorites",
+            lightMode: "Light Mode",
+            appLang: "App Language",
+            playNow: "Play Now"
+        }
+    };
+
+    let currentLang = localStorage.getItem('shabakaty_lang') || 'ar';
+
+    // --- 2. قاعدة البيانات (جميعها رياضية مع شارة LIVE) ---
+    const appData = [
+        // الدوري السعودي
+        { id: 'ssc1', title_ar: 'bein 1', title_en: 'bein 1', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/n4gLw/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'SSC 1 Sports channel broadcasting Saudi League live.', isHero: true, streamUrl: 'http://stream.mytvplus.net:7001/sport/ch1/adaptive.m3u8' },
+        { id: 'ssc2', title_ar: ' bein 2', title_en: 'bein 2', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/LxpY6/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Coverage of the Saudi League.', streamUrl: 'http://stream.mytvplus.net:7001/sport/ch2/adaptive.m3u8' },
+        { id: 'ssc3', title_ar: 'bein 3', title_en: 'bein 3', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/gM45X/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Saudi League Live.', streamUrl: 'http://stream.mytvplus.net:7001/sport/ch3/adaptive.m3u8' },
+        { id: 'ssc4', title_ar: 'bein 4', title_en: 'bein 4', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/Vd9op/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو.', desc_en: 'Analysis studios.', streamUrl: 'http://stream.mytvplus.net:7001/sport/ch4/adaptive.m3u8' },
+        { id: 'ssc5', title_ar: 'bein 5', title_en: 'bein 5', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/wAzQ8/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو.', desc_en: 'Analysis studios.', streamUrl: 'http://stream.mytvplus.net:7001/sport/ch5/adaptive.m3u8' },
+        { id: 'ssc6', title_ar: 'bein 6', title_en: 'bein 6', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/MLpqP/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو.', desc_en: 'Analysis studios.', streamUrl: 'http://stream.mytvplus.net:7001/sport/ch6/adaptive.m3u8' },
+        { id: 'ssc7', title_ar: 'bein 7', title_en: 'bein 7', category: 'saudi', badge: 'LIVE', img: 'https://i.suar.me/Y3QwZ/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو.', desc_en: 'Analysis studios.', streamUrl: 'http://stream.mytvplus.net:7001/sport/ch7/adaptive.m3u8' },
+                 
+        // الدوري الإنجليزي
+        { id: 'bein1', title_ar: 'VEO 1', title_en: 'VEO 1', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'English Premier League.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch1/adaptive.m3u8' },
+        { id: 'bein2', title_ar: 'VEO 2', title_en: 'VEO 2', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'English League.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch2/adaptive.m3u8' },
+        { id: 'bein3', title_ar: 'VEO 3', title_en: 'VEO 3', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Exclusive matches.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch3/adaptive.m3u8' },
+        { id: 'bein4', title_ar: 'VEO 4', title_en: 'VEO 4', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Exclusive matches.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch4/adaptive.m3u8' },
+        { id: 'bein5', title_ar: 'VEO 5', title_en: 'VEO 5', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Exclusive matches.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch5/adaptive.m3u8' },
+        { id: 'bein6', title_ar: 'VEO 6', title_en: 'VEO 6', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Exclusive matches.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch6/adaptive.m3u8' },
+        { id: 'bein7', title_ar: 'VEO 7', title_en: 'VEO 7', category: 'english', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'Exclusive matches.', streamUrl: 'https://stream.veo.buzz:6050/sport/ch7/adaptive.m3u8' },
+        
+        // كأس العالم - SHAHID - تم تحويلها جميعًا إلى MPD مع Clearkey موحد
+        { id: 'wc1', title_ar: 'Shahid 1', title_en: 'Shahid 1', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/yzowe/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'MPD stream with clearkey DRM.', streamUrl: 'https://shahid-sports-1-enc.edgenextcdn.net/out/v1/0169cfa282614ebe97ef0201da87bb04/index.mpd', clearkey: { kty: 'oct', kid: 'ab081a704aad41829b1123b09b6ecafd', k: 'dd51609092fff15e68b91debf5d591f9' } },
+        { id: 'wc2', title_ar: 'Shahid 2', title_en: 'Shahid 2', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/Kp5VZ/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'MPD with clearkey.', streamUrl: 'https://shahid-sports-2-enc.edgenextcdn.net/out/v1/589aa6b16ce942388695b5b214f4ae93/index.mpd', clearkey: { kty: 'oct', kid: '50a7f3afc00a40b38face4db639d0e4c', k: 'ad7000691326064706281a700b7d6714' } },
+        { id: 'wc3', title_ar: 'Shahid 3', title_en: 'Shahid 3', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/Apd5O/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'MPD clearkey.', streamUrl: 'https://shahid-sports-3-enc.edgenextcdn.net/out/v1/2658c96bbfa54f339e357fe36361587e/index.mpd', clearkey: { kty: 'oct', kid: '2b6f6b340aa8467785e4e82f9320fb5a', k: '8889701d704078c4d910ed1409413d9b' } },
+        { id: 'wc4', title_ar: 'Shahid 4', title_en: 'Shahid 4', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/Bp3dj/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'MPD clearkey.', streamUrl: 'https://shahid-sports-4-enc.edgenextcdn.net/out/v1/f813ab47644d4c41a99285513f6c7409/index.mpd', clearkey: { kty: 'oct', kid: '6477160076644679af1028534f03f67e', k: '1267f99705113a62c7782c4d5281a7eb' } },
+        { id: 'wc5', title_ar: 'Shahid 5', title_en: 'Shahid 5', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/mg2q1/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'MPD clearkey.', streamUrl: 'https://shahid-sports-5-enc.edgenextcdn.net/out/v1/ae00715d1c2c4432852b44a254c04a3d/index.mpd', clearkey: { kty: 'oct', kid: 'e2df3c205b674360bc6f364ba1090e70', k: '93da2c77bc812bc05a6e20ad8d35ea78' } },
+        
+        { id: 'wc6', title_ar: 'Strazplay 1', title_en: 'Starzplay 1', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'شاهد جميع المباريات عبر منصة أي كيو.', streamUrl: 'https://sps1.starzplayarabia.com/out/v1/eee188845e9543699fd24e5a9890c6e2/index.mpd', clearkey: { kty: 'oct', kid: 'b253c726c24c7c94a3ddf9b1907e2c76', k: '097963d6ad73c3d712a104981de0ed42' } },
+        { id: 'wc7', title_ar: 'Starzplay 2', title_en: 'Starzplay 2', category: 'worldcup', badge: 'LIVE', img: 'https://i.suar.me/Jrm85/m', desc_ar: 'شاهد جميع المباريات عبر منصة أي كيو', desc_en: 'MPD clearkey.', streamUrl: 'https://sps2.starzplayarabia.com/out/v1/15e7d1ffb99746dda03f71dbbbc3c08b/index.mpd', clearkey: { kty: 'oct', kid: 'ab081a704aad41829b1123b09b6ecafd', k: 'dd51609092fff15e68b91debf5d591f9' } },
+
+        // رياضة عالمية
+        { id: 'global1', title_ar: 'ESPN HD', title_en: 'ESPN HD', category: 'global', badge: 'LIVE', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc_ar: 'أخبار وأحداث رياضية عالمية.', desc_en: 'Global sports news and events.', streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8' },
+        { id: 'global2', title_ar: 'Fox Sports', title_en: 'Fox Sports', category: 'global', badge: 'LIVE', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc_ar: 'رياضات متنوعة.', desc_en: 'Various sports.', streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8' },
+        // مثال لرابط MPD مع License Server (تعديل)
+        { id: 'dash_license', title_ar: 'قناة DASH مع License Server', title_en: 'DASH with License Server', category: 'global', badge: '4K', img: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc_ar: 'بث DASH مع خادم ترخيص.', desc_en: 'DASH stream with license server.', streamUrl: 'https://shahid-sports-1-enc.edgenextcdn.net/out/v1/0169cfa282614ebe97ef0201da87bb04/index.mpd', licenseServer: 'https://clearkey-api-ad4h.vercel.app/api/results?keyid=ab081a704aad41829b1123b09b6ecafd&key=dd51609092fff15e68b91debf5d591f9' },
+        // مثال لرابط MPD مع Clearkey
+        { id: 'dash_clearkey', title_ar: 'قناة DASH مع Clearkey', title_en: 'DASH with Clearkey', category: 'global', badge: '4K', img: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', desc_ar: 'بث DASH مع Clearkey.', desc_en: 'DASH stream with Clearkey.', streamUrl: 'https://shahid-sports-1-enc.edgenextcdn.net/out/v1/0169cfa282614ebe97ef0201da87bb04/index.mpd', clearkey: { kty: 'oct', kid: 'ab081a704aad41829b1123b09b6ecafd', k: 'dd51609092fff15e68b91debf5d591f9' } }
+    ];
+
+    let favoriteIds = JSON.parse(localStorage.getItem('shabakaty_favs')) || [];
+
+    // --- 3. دوال بناء الواجهة ---
+    const getTitle = (item) => currentLang === 'ar' ? item.title_ar : item.title_en;
+    const getDesc = (item) => currentLang === 'ar' ? item.desc_ar : item.desc_en;
+
+    const getCategoryName = (cat) => {
+        const t = translations[currentLang];
+        switch(cat) {
+            case 'saudi': return t.saudiLeague;
+            case 'english': return t.englishLeague;
+            case 'worldcup': return t.worldCup;
+            case 'global': return t.globalSports;
+            default: return cat;
+        }
+    };
+
+    function getCardHTML(item) {
+        const isFav = favoriteIds.includes(item.id);
+        const favIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
+        const title = getTitle(item);
+        const badgeClass = item.badge === 'LIVE' ? 'live-badge' : '';
+
+        return `
+            <div class="card" onclick="openModal('${item.id}')">
+                <img src="${item.img}" alt="${title}" loading="lazy">
+                <div class="play-icon"><i class="fas fa-play"></i></div>
+                <div class="fav-btn ${isFav ? 'active' : ''}" data-id="${item.id}" onclick="toggleFav(event, '${item.id}')"><i class="${favIcon}"></i></div>
+                <div class="card-info">
+                    <div class="card-name">${title}</div>
+                    ${item.badge ? `<div class="card-badge ${badgeClass}">${item.badge}</div>` : ''}
+                </div>
+            </div>`;
+    }
+
+    function renderHome() {
+        const homeContainer = document.getElementById('view-home');
+        const heroItems = appData.filter(item => item.isHero);
+        const heroItem = heroItems.length > 0 ? heroItems[0] : appData[0];
+        
+        let html = '';
+        if(heroItem) {
+            html += `
+            <div class="hero-banner" onclick="openModal('${heroItem.id}')">
+                <img src="${heroItem.img}" alt="${getTitle(heroItem)}">
+                <div class="hero-overlay">
+                    ${heroItem.badge ? `<div class="hero-badge ${heroItem.badge === 'LIVE' ? 'live-badge' : ''}">${heroItem.badge}</div>` : ''}
+                    <div class="hero-title">${getTitle(heroItem)}</div>
+                    <div class="hero-desc">${getDesc(heroItem)}</div>
+                    <div class="hero-play-btn"><i class="fas fa-play"></i> ${translations[currentLang].playNow}</div>
+                </div>
+            </div>`;
+        }
+
+        const t = translations[currentLang];
+        const chevronIcon = currentLang === 'ar' ? 'fa-chevron-left' : 'fa-chevron-right';
+
+        const sections = [
+            { key: 'saudi', title: t.saudiLeague },
+            { key: 'english', title: t.englishLeague },
+            { key: 'worldcup', title: t.worldCup },
+            { key: 'global', title: t.globalSports }
+        ];
+
+        sections.forEach(section => {
+            const items = appData.filter(d => d.category === section.key);
+            if (items.length > 0) {
+                html += `
+                <div class="section-header">
+                    <div class="section-title">${section.title}</div>
+                    <div class="see-all" data-category="${section.key}">${t.seeAll} <i class="fas ${chevronIcon}"></i></div>
+                </div>
+                <div class="horizontal-scroll">${items.map(item => getCardHTML(item)).join('')}</div>`;
+            }
+        });
+
+        homeContainer.innerHTML = html;
+    }
+
+    function renderFavorites() {
+        const container = document.getElementById('favorites-container');
+        const favItems = appData.filter(item => favoriteIds.includes(item.id));
+        const t = translations[currentLang];
+        
+        if (favItems.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="far fa-heart"></i>
+                    <h3>${t.noFavs}</h3>
+                    <p style="font-size:15px;">${t.addFavsText}</p>
+                </div>`;
+        } else {
+            container.innerHTML = favItems.map(item => getCardHTML(item)).join('');
+        }
+    }
+
+    function renderSeeAll(category) {
+        document.getElementById('see-all-title').textContent = getCategoryName(category);
+        document.getElementById('see-all-container').innerHTML = appData.filter(item => item.category === category).map(item => getCardHTML(item)).join('');
+    }
+
+    // --- 4. المودال والمفضلة ---
+    const modalOverlay = document.getElementById('item-modal');
+    let selectedItem = null;
+
+    function openModal(id) {
+        selectedItem = appData.find(d => d.id === id);
+        if(!selectedItem) return;
+        
+        document.getElementById('modal-img').src = selectedItem.img;
+        document.getElementById('modal-title').textContent = getTitle(selectedItem);
+        document.getElementById('modal-desc').textContent = getDesc(selectedItem);
+        document.getElementById('modal-category').textContent = getCategoryName(selectedItem.category);
+        
+        const badgeEl = document.getElementById('modal-badge');
+        badgeEl.style.display = selectedItem.badge ? 'inline-block' : 'none';
+        if(selectedItem.badge) {
+            badgeEl.textContent = selectedItem.badge;
+            badgeEl.style.color = selectedItem.badge === 'LIVE' ? 'var(--primary)' : 'var(--text-light)';
+        }
+
+        const favBtn = document.getElementById('modal-fav-btn');
+        favBtn.onclick = (e) => toggleFav(e, selectedItem.id);
+        const isFav = favoriteIds.includes(selectedItem.id);
+        favBtn.className = `btn-fav-large ${isFav ? 'active' : ''}`;
+        favBtn.innerHTML = `<i class="${isFav ? 'fas' : 'far'} fa-heart"></i>`;
+
+        modalOverlay.classList.add('active');
+    }
+
+    function closeModal() { modalOverlay.classList.remove('active'); }
+    modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) closeModal(); });
+
+    function toggleFav(e, id) {
+        e.stopPropagation();
+        const t = translations[currentLang];
+        if (favoriteIds.includes(id)) {
+            favoriteIds = favoriteIds.filter(fId => fId !== id);
+            showToast(t.removedFav, 'fa-info-circle');
+        } else {
+            favoriteIds.push(id);
+            showToast(t.addedFav, 'fa-check');
+        }
+        localStorage.setItem('shabakaty_favs', JSON.stringify(favoriteIds));
+        
+        document.querySelectorAll(`.fav-btn[data-id="${id}"]`).forEach(btn => {
+            const isFav = favoriteIds.includes(id);
+            btn.className = `fav-btn ${isFav ? 'active' : ''}`;
+            btn.innerHTML = `<i class="${isFav ? 'fas' : 'far'} fa-heart"></i>`;
+        });
+        
+        if(selectedItem && selectedItem.id === id) {
+            const isFav = favoriteIds.includes(id);
+            document.getElementById('modal-fav-btn').className = `btn-fav-large ${isFav ? 'active' : ''}`;
+            document.getElementById('modal-fav-btn').innerHTML = `<i class="${isFav ? 'fas' : 'far'} fa-heart"></i>`;
+        }
+
+        if (document.getElementById('view-favorites').classList.contains('active')) renderFavorites();
+    }
+
+    // --- 5. مشغل JW Player ---
+    const videoPlayerWrapper = document.getElementById('video-player-wrapper');
+    const jwplayerDiv = 'jwplayerDiv';
+    let player = null; // JW Player instance
+
+    async function lockLandscape() {
+        try {
+            if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock('landscape');
+            }
+        } catch (e) {
+            console.log('لا يمكن قفل الاتجاه:', e);
+        }
+    }
+
+    function destroyPlayer() {
+        if (player && player.remove) {
+            player.remove();
+            player = null;
+        }
+        // تفريغ الحاوية
+        document.getElementById(jwplayerDiv).innerHTML = '';
+    }
+
+    function openPlayer() {
+        if (!selectedItem) return;
+        closeModal();
+        document.getElementById('playing-title').textContent = getTitle(selectedItem);
+        videoPlayerWrapper.classList.add('active');
+        lockLandscape();
+
+        // تدمير أي مشغل سابق
+        destroyPlayer();
+
+        const url = selectedItem.streamUrl;
+        
+        // إعدادات JW Player
+        let playerConfig = {
+            file: url,
+            width: "100%",
+            height: "100%",
+            autostart: true,
+            mute: false,
+            volume: 100,
+            stretching: "uniform",
+            playbackRateControls: true,
+            playbackRates: [0.5, 1, 1.25, 1.5, 2]
+        };
+
+        // إعدادات DRM إذا وجدت
+        if (selectedItem.licenseServer) {
+            // محاولة إعداد DRM مع license server (Widevine/PlayReady)
+            playerConfig.drm = {
+                clearkey: {
+                    licenseUrl: selectedItem.licenseServer
+                }
+            };
+        } else if (selectedItem.clearkey) {
+            // تحويل clearkey إلى صيغة JW Player
+            // JW Player يتوقع كائن drm.clearkey مع keyId و key
+            playerConfig.drm = {
+                clearkey: {
+                    keyId: selectedItem.clearkey.kid,
+                    key: selectedItem.clearkey.k
+                }
+            };
+        }
+
+        // إضافة custom HLS config إذا أردنا تغيير user-agent
+        // لكن JW Player لا يدعم تعديل user-agent بسهولة، يمكن تجربة ذلك عبر hlsjsConfig إذا كان متاحاً.
+        // سنضيف hlsjsConfig لمحاولة تغيير user-agent
+        playerConfig.hlsjsConfig = {
+            xhrSetup: function(xhr, url) {
+                try {
+                    xhr.setRequestHeader("User-Agent", "ExoPlayer");
+                } catch (e) {
+                    console.warn("Browser blocked User-Agent header modification.");
+                }
+            }
+        };
+
+        try {
+            player = jwplayer(jwplayerDiv).setup(playerConfig);
+            
+            // أحداث إضافية لتحسين التجربة
+            player.on('ready', function() {
+                // يمكن إضافة زر تمدد الفيديو إذا أردنا
+                player.setMute(false);
+                player.setVolume(100);
+            });
+
+            // إعادة التشغيل إذا توقف
+            player.on('pause', function() {
+                player.play();
+            });
+
+            // معالجة الأخطاء
+            player.on('error', function(error) {
+                console.error('JW Player error:', error);
+                showToast('فشل تشغيل الفيديو', 'fa-exclamation-triangle');
+            });
+
+        } catch (e) {
+            console.error('خطأ في إنشاء JW Player:', e);
+            showToast('تعذر تشغيل الفيديو', 'fa-exclamation-triangle');
+        }
+    }
+
+    function closePlayer() {
+        if (player) {
+            player.stop();
+            player.remove();
+            player = null;
+        }
+        videoPlayerWrapper.classList.remove('active');
+        document.getElementById(jwplayerDiv).innerHTML = ''; // تفريغ المحتوى
+        if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+        }
+    }
+
+    // --- 6. الإعدادات واللغة والسمات والتنقل ---
+    function updateLanguageUI() {
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('back-icon').className = currentLang === 'ar' ? 'fas fa-arrow-right' : 'fas fa-arrow-left';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[currentLang][key]) {
+                const icon = el.querySelector('i');
+                if (icon) {
+                    el.innerHTML = icon.outerHTML + ' ' + translations[currentLang][key];
+                } else {
+                    el.textContent = translations[currentLang][key];
+                }
+            }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if(btn.getAttribute('data-lang') === currentLang) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        renderHome();
+        if(document.getElementById('view-favorites').classList.contains('active')) renderFavorites();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const selectedLang = e.target.getAttribute('data-lang');
+            if(currentLang !== selectedLang) {
+                currentLang = selectedLang;
+                localStorage.setItem('shabakaty_lang', currentLang);
+                updateLanguageUI();
+            }
+        });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(isLight) {
+        if (isLight) {
+            document.body.classList.add('light-theme');
+            themeToggle.checked = true;
+            document.getElementById('meta-theme-color').content = "#f0f4f8";
+        } else {
+            document.body.classList.remove('light-theme');
+            themeToggle.checked = false;
+            document.getElementById('meta-theme-color').content = "#0f172a";
+        }
+    }
+    themeToggle.addEventListener('change', () => {
+        applyTheme(themeToggle.checked);
+        localStorage.setItem('shabakaty_theme', themeToggle.checked ? 'light' : 'dark');
+    });
+
+    const views = document.querySelectorAll('.view-section');
+    const navItems = document.querySelectorAll('.nav-item');
+    function switchView(targetId) {
+        views.forEach(view => view.classList.remove('active'));
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo(0,0);
+        navItems.forEach(nav => {
+            if(nav.getAttribute('data-target') === targetId) nav.classList.add('active');
+            else nav.classList.remove('active');
+        });
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const targetId = item.getAttribute('data-target');
+            switchView(targetId);
+            if (targetId === 'view-favorites') renderFavorites();
+        });
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => switchView('view-home'));
+
+    document.body.addEventListener('click', (e) => {
+        const seeAllBtn = e.target.closest('.see-all');
+        if(seeAllBtn) {
+            renderSeeAll(seeAllBtn.getAttribute('data-category'));
+            switchView('view-see-all');
+        }
+    });
+
+    let toastTimeout;
+    function showToast(message, iconClass) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = message;
+        toast.querySelector('i').className = `fas ${iconClass}`;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // --- 7. بدء التشغيل ---
+    function initApp() {
+        if(localStorage.getItem('shabakaty_theme') === 'light') applyTheme(true);
+        updateLanguageUI();
+        
+        setTimeout(() => {
+            document.getElementById('loading-screen').classList.remove('active');
+            document.getElementById('view-home').classList.add('active');
+            renderHome();
+        }, 1000);
+    }
+
+    initApp();
+</script>
+</body>
+</html>
